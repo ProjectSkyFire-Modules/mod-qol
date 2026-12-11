@@ -31,3 +31,10 @@ QoL.Gear.MaxQuality = 4
 #        Default:     1
 
 QoL.Gear.ExactQuality = 1
+
+# Module-owned RBAC defaults: 0 player, 1 moderator, 2 GM, 3 administrator,
+# 4 explicit grants only. Account grants/denials use .rbac and local permission files.
+QoL.RBAC.Root = 1
+QoL.RBAC.Reload = 1
+QoL.RBAC.Gear = 1
+QoL.RBAC.Riding = 1

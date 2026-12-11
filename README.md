@@ -4,7 +4,7 @@ GM quality-of-life helpers for SkyFire 5.4.8. The module is standalone: it
 does not require playerbots, and it does not change talents, level, or
 location unless a future command is added to do so.
 
-Commands use the existing GM permission (`RBAC_PERM_COMMAND_GM`). New helpers
+Commands use individual module-owned RBAC permissions, with moderator-level defaults. New helpers
 should be added as extra `.qol` subcommands so this stays one module.
 
 ## Setup
@@ -171,3 +171,14 @@ No SQL is required. Core sources are not modified.
 Register another subcommand in `QoLCommands.cpp` next to `gear` and `riding`,
 and put the logic on `PlayerQoL` in `QoL.cpp` / `QoL.h`. Keep one concern per
 subcommand (this module should not grow a second copy of playerbot AI).
+
+## Command permissions
+
+Commands register their own RBAC IDs at runtime; no auth SQL is needed. Defaults are set by the `QoL.RBAC.*` options in this module's config. Each command can be granted or denied independently using the normal `.rbac account` commands. Overrides are saved in `mod-qol.permissions` under `ModuleRBAC.StatePath` (default: `module_rbac` beside worldserver.conf). Keep this directory writable by worldserver, private, and backed up. Use one state directory per worldserver process. `.reload rbac` reloads these files; changing the state directory requires a restart.
+
+- `10400`: `qol` (default security 1).
+- `10401`: `qol reload` (default security 1).
+- `10402`: `qol gear` (default security 1).
+- `10403`: `qol riding` (default security 1).
+
+IDs ending in 90-93 are module default-role bundles. Revoking an account override returns the command to its configured default. Explicit denies override default roles. Console remains controlled by each command's existing console setting. Never reuse IDs for different commands.

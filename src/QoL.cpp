@@ -5,6 +5,7 @@
 * Quality-of-life helpers: level/spec/quality gear and riding.
 */
 
+#include "QoLRBAC.h"
 #include "QoL.h"
 #include "Config.h"
 #include "DBCStores.h"
@@ -825,6 +826,7 @@ void PlayerQoL::LoadConfig()
         SF_LOG_ERROR("modules", "[mod-qol] Could not read config file '%s'; using defaults.",
             configPath.c_str());
 
+    QoLRBAC::Register();
     _enabled = sConfigMgr->GetBoolDefault("QoL.Enable", true);
     _minQuality = sConfigMgr->GetIntDefault("QoL.Gear.MinQuality", int(ITEM_QUALITY_UNCOMMON));
     _maxQuality = sConfigMgr->GetIntDefault("QoL.Gear.MaxQuality", int(ITEM_QUALITY_EPIC));

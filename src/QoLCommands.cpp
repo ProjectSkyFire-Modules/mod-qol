@@ -5,6 +5,7 @@
 * .qol commands (gear, riding) and a .gear shortcut.
 */
 
+#include "QoLRBAC.h"
 #include "QoL.h"
 #include "Chat.h"
 #include "DBCStores.h"
@@ -44,14 +45,14 @@ public:
     {
         static std::vector<ChatCommand> qolCommandTable =
         {
-            { "reload", rbac::RBAC_PERM_COMMAND_GM, true,  &HandleQoLReloadCommand,  "", },
-            { "gear",   rbac::RBAC_PERM_COMMAND_GM, true,  &HandleGearCommand,       "", },
-            { "riding", rbac::RBAC_PERM_COMMAND_GM, true,  &HandleRidingCommand,     "", },
+            { "reload", QoLRBAC::RELOAD, true,  &HandleQoLReloadCommand,  "", },
+            { "gear",   QoLRBAC::GEAR, true,  &HandleGearCommand,       "", },
+            { "riding", QoLRBAC::RIDING, true,  &HandleRidingCommand,     "", },
         };
         static std::vector<ChatCommand> commandTable =
         {
-            { "qol",  rbac::RBAC_PERM_COMMAND_GM, true, nullptr, "", qolCommandTable },
-            { "gear", rbac::RBAC_PERM_COMMAND_GM, true, &HandleGearCommand, "", },
+            { "qol",  QoLRBAC::ROOT, true, nullptr, "", qolCommandTable },
+            { "gear", QoLRBAC::GEAR, true, &HandleGearCommand, "", },
         };
         return commandTable;
     }
